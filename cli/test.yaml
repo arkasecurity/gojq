@@ -2352,6 +2352,34 @@
     "trim cannot be applied to: array ([])"
     "trim cannot be applied to: object ({})"
 
+- name: protocd function
+  args:
+    - -c
+    - '@base64d | protocd'
+  input: |
+    "CJYB"
+    "Cgd0ZXN0aW5n"
+    "GgMIlgE="
+    "CAEIAg=="
+    "CgL//g=="
+    ""
+  expected: |
+    {"1":150}
+    {"1":"testing"}
+    {"3":{"1":150}}
+    {"1":[1,2]}
+    {"1":"//4="}
+    {}
+
+- name: protocd function error
+  args:
+    - 'protocd'
+  input: |
+    5
+  error: |
+    protocd cannot be applied to: number (5)
+  exit_code: 5
+
 - name: explode function
   args:
     - -c

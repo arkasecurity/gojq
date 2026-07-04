@@ -81,6 +81,7 @@ func init() {
 		"rtrim":          argFunc0(funcRtrim),
 		"trim":           argFunc0(funcTrim),
 		"explode":        argFunc0(funcExplode),
+		"protocd":        argFunc0(funcProtocd),
 		"implode":        argFunc0(funcImplode),
 		"split":          argFunc1(funcSplit),
 		"join":           argFunc1(funcJoin),
